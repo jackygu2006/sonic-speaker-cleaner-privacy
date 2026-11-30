@@ -27,14 +27,14 @@
   h1 { font-size: 1.5rem; margin: 0 0 .35rem; letter-spacing: -.01em; }
   .sub { color: var(--muted); font-size: .9rem; margin: 0; }
   nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.25rem; }
-  nav button {
-    font: inherit; font-size: .8rem; cursor: pointer;
+  nav a {
+    font: inherit; font-size: .8rem; cursor: pointer; text-decoration: none;
     color: var(--muted); background: transparent;
     border: 1px solid var(--rule); border-radius: 999px;
     padding: .3rem .7rem;
   }
-  nav button:hover { color: var(--fg); border-color: var(--muted); }
-  nav button.on { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  nav a:hover { color: var(--fg); border-color: var(--muted); }
+  nav a.on { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
   h2 { font-size: 1.05rem; margin: 2rem 0 .6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
   section.lang > h2:first-of-type { border-top: 0; padding-top: 0; }
   p { margin: 0 0 .85rem; }
@@ -43,6 +43,17 @@
             color: var(--muted); font-size: .8rem; }
   [hidden] { display: none !important; }
 </style>
+<link rel="canonical" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/en/">
+<link rel="alternate" hreflang="en" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/en/">
+<link rel="alternate" hreflang="fr" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/fr/">
+<link rel="alternate" hreflang="de" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/de/">
+<link rel="alternate" hreflang="it" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/it/">
+<link rel="alternate" hreflang="es" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/es/">
+<link rel="alternate" hreflang="ja" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/ja/">
+<link rel="alternate" hreflang="pt-BR" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/pt-BR/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://jackygu2006.github.io/sonic-speaker-cleaner-privacy/en/">
 </head>
 <body>
 <div class="wrap">
@@ -50,15 +61,15 @@
     <h1>Sonic Speaker Cleaner</h1>
     <p class="sub">Privacy policy &amp; terms of use</p>
     <nav aria-label="Language">
-      <button type="button" data-lang="en" class="on">English</button>
-      <button type="button" data-lang="fr">Français</button>
-      <button type="button" data-lang="de">Deutsch</button>
-      <button type="button" data-lang="it">Italiano</button>
-      <button type="button" data-lang="es">Español</button>
-      <button type="button" data-lang="ja">日本語</button>
-      <button type="button" data-lang="pt-BR">Português (BR)</button>
-      <button type="button" data-lang="zh-Hans">简体中文</button>
-      <button type="button" data-lang="zh-Hant">繁體中文</button>
+      <a href="en/" data-lang="en" class="on" aria-current="page">English</a>
+      <a href="fr/" data-lang="fr">Français</a>
+      <a href="de/" data-lang="de">Deutsch</a>
+      <a href="it/" data-lang="it">Italiano</a>
+      <a href="es/" data-lang="es">Español</a>
+      <a href="ja/" data-lang="ja">日本語</a>
+      <a href="pt-BR/" data-lang="pt-BR">Português (BR)</a>
+      <a href="zh-Hans/" data-lang="zh-Hans">简体中文</a>
+      <a href="zh-Hant/" data-lang="zh-Hant">繁體中文</a>
     </nav>
   </header>
 
@@ -204,29 +215,17 @@
 </div>
 <script>
 (function () {
-  var buttons = document.querySelectorAll('nav button[data-lang]');
-  var sections = document.querySelectorAll('section.lang');
-  function show(code) {
-    sections.forEach(function (s) { s.hidden = (s.id !== 'lang-' + code); });
-    buttons.forEach(function (b) {
-      b.classList.toggle('on', b.dataset.lang === code);
-    });
-    document.documentElement.lang = code;
-  }
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () { show(b.dataset.lang); });
-  });
-  // Initial language: the browser's first choice we ship, else English.
-  var supported = Array.prototype.map.call(buttons, function (b) { return b.dataset.lang; });
-  var prefs = navigator.languages || [navigator.language || 'en'];
+  var langs = ["en", "fr", "de", "it", "es", "ja", "pt-BR", "zh-Hans", "zh-Hant"];
+  var prefs = navigator.languages || [navigator.language || "en"];
   for (var i = 0; i < prefs.length; i++) {
     var p = prefs[i];
-    if (supported.indexOf(p) !== -1) { show(p); return; }
-    var base = p.split('-')[0];
-    var hit = supported.filter(function (s) { return s === base || s.indexOf(base + '-') === 0; })[0];
-    if (hit) { show(hit); return; }
+    if (langs.indexOf(p) !== -1) { location.replace(p + "/"); return; }
+    var base = p.split("-")[0];
+    var hit = langs.filter(function (l) {
+      return l === base || l.indexOf(base + "-") === 0;
+    })[0];
+    if (hit) { location.replace(hit + "/"); return; }
   }
-  show('en');
 })();
 </script>
 </body>
