@@ -26,15 +26,6 @@
   header { border-bottom: 1px solid var(--rule); padding-bottom: 1.25rem; margin-bottom: 2rem; }
   h1 { font-size: 1.5rem; margin: 0 0 .35rem; letter-spacing: -.01em; }
   .sub { color: var(--muted); font-size: .9rem; margin: 0; }
-  nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.25rem; }
-  nav a {
-    font: inherit; font-size: .8rem; cursor: pointer; text-decoration: none;
-    color: var(--muted); background: transparent;
-    border: 1px solid var(--rule); border-radius: 999px;
-    padding: .3rem .7rem;
-  }
-  nav a:hover { color: var(--fg); border-color: var(--muted); }
-  nav a.on { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
   h2 { font-size: 1.05rem; margin: 2rem 0 .6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
   section.lang > h2:first-of-type { border-top: 0; padding-top: 0; }
   p { margin: 0 0 .85rem; }
@@ -60,17 +51,6 @@
   <header>
     <h1>Sonic Speaker Cleaner</h1>
     <p class="sub">Politique de confidentialité et conditions d&#x27;utilisation</p>
-    <nav aria-label="Language">
-      <a href="../en/" data-lang="en">English</a>
-      <a href="../fr/" data-lang="fr" class="on" aria-current="page">Français</a>
-      <a href="../de/" data-lang="de">Deutsch</a>
-      <a href="../it/" data-lang="it">Italiano</a>
-      <a href="../es/" data-lang="es">Español</a>
-      <a href="../ja/" data-lang="ja">日本語</a>
-      <a href="../pt-BR/" data-lang="pt-BR">Português (BR)</a>
-      <a href="../zh-Hans/" data-lang="zh-Hans">简体中文</a>
-      <a href="../zh-Hant/" data-lang="zh-Hant">繁體中文</a>
-    </nav>
   </header>
 
 <section class="lang" id="lang-en" lang="en" hidden>
